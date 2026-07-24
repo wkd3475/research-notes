@@ -156,6 +156,46 @@ flowchart LR
 
 되풀이되는 두 프로덕션 패턴은 이렇다. **Fluent Bit이 파일을 읽고 OTLP로 Collector에 밀어 넣거나**, **Collector의 `filelogreceiver`가 파일을 직접 읽는다**. OTel 로그 receiver도 강하지만 Fluent Bit은 죽지 않았다. 컨테이너 로그 파일 tailing에서는 여전히 더 성숙하다.
 
+추상적인 토폴로지를 구체적인 배포로 내려보면, 전형적인 Kubernetes 배포도는 에이전트를 **DaemonSet**(노드당 하나)으로, gateway를 수평 확장하는 **Deployment**로 두고 저장 백엔드는 값싼 object storage 뒤에 배치한다.
+
+```mermaid
+flowchart TB
+  subgraph K8s["Kubernetes 클러스터"]
+    direction TB
+    subgraph AppNS["namespace: app"]
+      direction LR
+      P1["Pod: order-svc<br/>OTel SDK / javaagent"]
+      P2["Pod: payment-svc<br/>OTel SDK"]
+    end
+    subgraph ObsNS["namespace: observability"]
+      direction TB
+      subgraph DS["DaemonSet — 노드당 에이전트 하나"]
+        A1["Fluent Bit / OTel agent<br/>tail /var/log/containers<br/>k8sattributes · edge filter · batch"]
+      end
+      subgraph GWD["Deployment + HPA — gateway"]
+        G1["Gateway Collector"]
+        G2["Gateway Collector"]
+      end
+    end
+  end
+  subgraph Store["백엔드 (뒤에 object storage)"]
+    direction LR
+    Loki["Loki + S3"]
+    CH["ClickHouse + S3"]
+    Tempo["Tempo + S3"]
+  end
+
+  P1 -->|"OTLP 4317"| A1
+  P2 -->|"OTLP 4317"| A1
+  A1 -->|"OTLP (batched)"| G1
+  A1 -->|"OTLP (batched)"| G2
+  G1 -->|"logs"| Loki
+  G1 -->|"logs / events"| CH
+  G2 -->|"tail-sampled traces"| Tempo
+```
+
+같은 자료에서 나온 배포 원칙은 이렇다. 에이전트는 DaemonSet이라 모든 노드의 컨테이너 로그를 로컬에서 tail 한다. `k8sattributes` enrich는 에이전트에서 돈다(gateway는 pod 정보를 못 볼 수 있다). `tail_sampling`은 gateway에서**만** 돈다(에이전트마다 하면 trace가 조각난다). gateway는 HPA 뒤에서 여러 replica로 떠서 단일 장애점이 되지 않는다. `memory_limiter`는 모든 파이프라인의 첫 processor다. 앱은 로컬 에이전트로 OTLP를 보내 빠른 ack를 받으니 백엔드가 잠깐 흔들려도 요청 처리가 막히지 않는다.
+
 ### 6. 여섯 번째 흐름 — 필터링과 tail sampling로 비용 통제
 
 볼륨(곧 청구서)이 지배적 제약이라, **잡음을 가능한 한 이른 단계에서 버리는 것**이 이제 일급 설계 목표다.

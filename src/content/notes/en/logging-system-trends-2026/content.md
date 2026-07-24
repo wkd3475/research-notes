@@ -156,6 +156,46 @@ The three tools in play, and why teams mix them:
 
 The two production patterns that recur: **Fluent Bit reads files and pushes OTLP to a Collector**, or **the Collector's `filelogreceiver` reads files directly**. OTel's log receiver is strong, but Fluent Bit did not die — it is still more mature at tailing container log files.
 
+Grounding the abstract topology in a concrete deployment, a typical Kubernetes layout puts the agent as a **DaemonSet** (one per node), the gateway as a horizontally-scaled **Deployment**, and the storage backends behind cheap object storage:
+
+```mermaid
+flowchart TB
+  subgraph K8s["Kubernetes cluster"]
+    direction TB
+    subgraph AppNS["namespace: app"]
+      direction LR
+      P1["Pod: order-svc<br/>OTel SDK / javaagent"]
+      P2["Pod: payment-svc<br/>OTel SDK"]
+    end
+    subgraph ObsNS["namespace: observability"]
+      direction TB
+      subgraph DS["DaemonSet — one agent per node"]
+        A1["Fluent Bit / OTel agent<br/>tail /var/log/containers<br/>k8sattributes · edge filter · batch"]
+      end
+      subgraph GWD["Deployment + HPA — gateway"]
+        G1["Gateway Collector"]
+        G2["Gateway Collector"]
+      end
+    end
+  end
+  subgraph Store["Backends (object storage behind)"]
+    direction LR
+    Loki["Loki + S3"]
+    CH["ClickHouse + S3"]
+    Tempo["Tempo + S3"]
+  end
+
+  P1 -->|"OTLP 4317"| A1
+  P2 -->|"OTLP 4317"| A1
+  A1 -->|"OTLP (batched)"| G1
+  A1 -->|"OTLP (batched)"| G2
+  G1 -->|"logs"| Loki
+  G1 -->|"logs / events"| CH
+  G2 -->|"tail-sampled traces"| Tempo
+```
+
+Deployment rules of thumb from the same sources: the agent is a DaemonSet so every node's container logs are tailed locally; `k8sattributes` enrichment runs on the agent (the gateway may not see pod info); `tail_sampling` runs **only** on the gateway (doing it per-agent fractures traces); the gateway is multi-replica behind an HPA so it is never a single point of failure; and `memory_limiter` is the first processor in every pipeline. Apps ship OTLP to the local agent and get a fast ack, so a backend hiccup never blocks request handling.
+
 ### 6. Trend six — cost control via filtering and tail sampling
 
 Because volume (and therefore bill) is the dominant constraint, **dropping noise as early as possible** is now a first-class design goal:
