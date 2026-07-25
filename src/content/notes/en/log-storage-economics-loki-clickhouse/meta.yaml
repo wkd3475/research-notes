@@ -1,0 +1,15 @@
+description: 'Deriving the 7-year log archive cost table from first principles — label-only (Loki) vs columnar (ClickHouse) vs inverted index (Elasticsearch/OpenSearch/Quickwit): index overhead, compression ratios, hot/warm/cold tiering to object storage, and cheap-to-store vs cheap-to-query trade-offs'
+pubDate: 2026-07-25
+tags:
+  - logging
+  - observability
+  - loki
+  - clickhouse
+  - elasticsearch
+  - storage-economics
+draft: false
+exploredFrom: logging-system-trends-2026
+exploreNext:
+  - clickhouse-log-schema-primary-key
+  - log-archive-compliance-worm
+  - wide-events-columnar-storage

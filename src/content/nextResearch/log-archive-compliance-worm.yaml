@@ -1,0 +1,6 @@
+label:
+  en: 'Log archive compliance: WORM, S3 Object Lock, retention & GDPR'
+  ko: '로그 아카이브 컴플라이언스: WORM, S3 Object Lock, 보관·GDPR'
+reason:
+  en: 'Why 7-year retention exists as policy, not cost — WORM / S3 Object Lock, tiered retention per stream, and the tension between immutable audit logs and GDPR deletion'
+  ko: '7년 보관이 비용이 아니라 정책으로 존재하는 이유 — WORM/S3 Object Lock, 스트림별 티어 보관, 불변 감사 로그와 GDPR 삭제의 충돌'
