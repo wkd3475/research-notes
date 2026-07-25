@@ -1,0 +1,6 @@
+label:
+  en: 'ClickHouse log schema: sorting keys, partitions, skip indexes'
+  ko: 'ClickHouse 로그 스키마: 정렬키·파티션·skip index'
+reason:
+  en: 'The compute half of log economics — how ORDER BY / primary key, partitioning, and tokenbf_v1 skip indexes decide whether cheap columnar storage also queries fast'
+  ko: '로그 경제성의 나머지 절반(compute) — ORDER BY/primary key, 파티셔닝, tokenbf_v1 skip index가 값싼 컬럼 저장을 빠른 조회로도 만드는가'

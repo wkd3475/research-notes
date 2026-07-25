@@ -1,0 +1,15 @@
+description: '부모 노트의 7년 로그 아카이브 비용표를 원리부터 유도 — 라벨 전용(Loki) vs 컬럼형(ClickHouse) vs 역색인(Elasticsearch/OpenSearch/Quickwit): 색인 overhead, 압축비, object storage로의 hot/warm/cold 티어링, 저장이 싸다 vs 조회가 싸다의 트레이드오프'
+pubDate: 2026-07-25
+tags:
+  - logging
+  - observability
+  - loki
+  - clickhouse
+  - elasticsearch
+  - storage-economics
+draft: false
+exploredFrom: logging-system-trends-2026
+exploreNext:
+  - clickhouse-log-schema-primary-key
+  - log-archive-compliance-worm
+  - wide-events-columnar-storage
