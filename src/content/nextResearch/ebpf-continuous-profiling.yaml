@@ -1,0 +1,6 @@
+label:
+  en: 'Continuous profiling with eBPF'
+  ko: 'eBPF 기반 연속 프로파일링'
+reason:
+  en: 'How perf_event sampling + stack-trace maps build always-on flame graphs in production (Parca, Pyroscope) and the fourth OTel signal'
+  ko: 'perf_event 샘플링과 stack-trace 맵으로 운영 환경에서 상시 flame graph를 만드는 방식(Parca·Pyroscope)과 OTel 네 번째 시그널'

@@ -1,0 +1,6 @@
+label:
+  en: 'XDP high-speed packet processing'
+  ko: 'XDP 고속 패킷 처리'
+reason:
+  en: 'How XDP runs at the NIC driver layer for DDoS mitigation and load balancing, and the XDP_DROP/PASS/TX/REDIRECT actions plus AF_XDP zero-copy'
+  ko: 'XDP가 NIC 드라이버 계층에서 DDoS 방어·로드밸런싱을 처리하는 방식과 XDP_DROP/PASS/TX/REDIRECT 액션, AF_XDP 제로카피'

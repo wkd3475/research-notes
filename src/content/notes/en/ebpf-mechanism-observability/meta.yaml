@@ -1,0 +1,9 @@
+description: 'Paper-style note on how eBPF works — compile/verify/JIT/attach pipeline, verifier, hooks, maps, BTF/CO-RE — and its observability applications'
+pubDate: 2026-08-01
+tags: ["ebpf", "linux-kernel", "observability", "monitoring"]
+draft: false
+exploreNext:
+  - ebpf-verifier-internals
+  - ebpf-xdp-packet-processing
+  - cilium-hubble-network-observability
+  - ebpf-continuous-profiling

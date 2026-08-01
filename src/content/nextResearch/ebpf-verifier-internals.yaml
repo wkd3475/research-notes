@@ -1,0 +1,6 @@
+label:
+  en: 'eBPF verifier internals'
+  ko: 'eBPF 검증기 내부 동작'
+reason:
+  en: 'How the verifier proves termination and memory safety via range tracking and path simulation, and why complex programs "fight the verifier"'
+  ko: '검증기가 range tracking과 경로 시뮬레이션으로 종료·메모리 안전을 증명하는 방식, 복잡한 프로그램이 검증기와 싸우게 되는 이유'
