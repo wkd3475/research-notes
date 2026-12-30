@@ -1,0 +1,9 @@
+description: 'eBPF 동작 기전을 논문 형식으로 정리 — 컴파일/검증/JIT/attach 파이프라인, 검증기, 훅, 맵, BTF/CO-RE — 와 모니터링 활용'
+pubDate: 2026-08-01
+tags: ["ebpf", "linux-kernel", "observability", "monitoring"]
+draft: false
+exploreNext:
+  - ebpf-verifier-internals
+  - ebpf-xdp-packet-processing
+  - cilium-hubble-network-observability
+  - ebpf-continuous-profiling

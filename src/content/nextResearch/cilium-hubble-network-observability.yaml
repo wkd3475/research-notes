@@ -1,0 +1,6 @@
+label:
+  en: 'Cilium and Hubble network observability'
+  ko: 'Cilium·Hubble 네트워크 관측성'
+reason:
+  en: 'How Cilium replaces kube-proxy with eBPF and how Hubble surfaces L3/L4/L7 service maps and flow visibility without app changes'
+  ko: 'Cilium이 eBPF로 kube-proxy를 대체하는 방식과 Hubble이 앱 수정 없이 L3/L4/L7 서비스 맵·플로우 가시성을 제공하는 방식'
