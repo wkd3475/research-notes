@@ -1,0 +1,15 @@
+description: 'AWS agent system building mapped by layer — features and open-source equivalents'
+pubDate: 2026-12-30
+tags:
+  - aws
+  - agents
+  - ai
+  - bedrock
+  - open-source
+exploreNext:
+  - label: 'Bedrock AgentCore deep dive'
+    reason: 'Harness / Runtime / Memory internals'
+  - label: 'MCP and A2A protocols'
+    reason: 'Tool and agent interoperability standards'
+  - label: 'Agent observability with OpenTelemetry'
+    reason: 'Trace, eval, and optimize in production'

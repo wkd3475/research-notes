@@ -1,0 +1,15 @@
+description: 'AWS에서 Agent 시스템 구축을 레이어별 기능과 오픈소스 대응으로 정리'
+pubDate: 2026-12-30
+tags:
+  - aws
+  - agents
+  - ai
+  - bedrock
+  - open-source
+exploreNext:
+  - label: 'Bedrock AgentCore 깊게 보기'
+    reason: 'Harness / Runtime / Memory 내부'
+  - label: 'MCP와 A2A 프로토콜'
+    reason: '툴·에이전트 상호운용 표준'
+  - label: 'OpenTelemetry로 에이전트 관측성'
+    reason: '프로덕션 추적·평가·최적화'
